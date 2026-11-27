@@ -1,6 +1,8 @@
 package com.tmansonetto.analisecredito.service.strategy.impl;
 
+import com.tmansonetto.analisecredito.constantes.MensagemConstante;
 import com.tmansonetto.analisecredito.domain.Proposta;
+import com.tmansonetto.analisecredito.exceptions.StrategyException;
 import com.tmansonetto.analisecredito.service.strategy.CalculoPonto;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -14,7 +16,7 @@ public class NomeNegativadoImpl implements CalculoPonto {
     @Override
     public int calcular (Proposta proposta) {
         if (nomeNegativado()){
-            throw new RuntimeException("Nome Negativado");
+            throw new StrategyException(String.format(MensagemConstante.CLIENTE_NEGATIVADO, proposta.getUsuario().getNome()));
         }
         return 100;
     }
